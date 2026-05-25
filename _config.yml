@@ -1,0 +1,18 @@
+title: "Yu Li | Notes on Trustworthy Media"
+description: "Research notes on image provenance, C2PA, and media forensics."
+url: "https://liyu0x.github.io"
+baseurl: "/codex-static-blog"
+timezone: "Europe/Madrid"
+permalink: /posts/:title/
+markdown: kramdown
+
+collections:
+  posts:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post

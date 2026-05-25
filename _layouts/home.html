@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">{{ page.eyebrow | default: 'Research notebook' }}</p>
+    <h1>{{ page.heading }}</h1>
+    <p class="lede">{{ page.lede }}</p>
+    <div class="actions">
+      <a href="#posts">Read posts</a>
+      <a href="{{ '/admin/' | relative_url }}" class="ghost">Manage content</a>
+    </div>
+  </section>
+
+  <section id="posts" class="grid" aria-label="Blog posts">
+    {% assign published_posts = site.posts | where_exp: 'post', 'post.draft != true' %}
+    {% for post in published_posts %}
+      <article class="card {% if forloop.first %}feature{% endif %}">
+        <p class="date">{{ post.date | date: '%B %-d, %Y' }}</p>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p>{{ post.description | default: post.excerpt | strip_html | truncate: 170 }}</p>
+      </article>
+    {% endfor %}
+  </section>
+</main>

@@ -1,0 +1,68 @@
+backend:
+  name: github
+  repo: liyu0x/codex-static-blog
+  branch: main
+  skip_ci: true
+
+media_folder: assets/uploads
+public_folder: /codex-static-blog/assets/uploads
+
+site_url: https://liyu0x.github.io/codex-static-blog
+logo_url: https://liyu0x.github.io/codex-static-blog/assets/favicon.svg
+
+collections:
+  - name: posts
+    label: Posts
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: md
+    format: frontmatter
+    sortable_fields: [date, title]
+    view_filters:
+      - label: Published
+        field: draft
+        pattern: false
+      - label: Drafts
+        field: draft
+        pattern: true
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+        required: false
+      - label: Date
+        name: date
+        widget: datetime
+        default: "{{now}}"
+        format: "YYYY-MM-DD HH:mm:ss Z"
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+      - label: Body
+        name: body
+        widget: markdown
+  - name: pages
+    label: Pages
+    files:
+      - label: Home Page
+        name: home
+        file: index.md
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Eyebrow
+            name: eyebrow
+            widget: string
+          - label: Heading
+            name: heading
+            widget: text
+          - label: Lede
+            name: lede
+            widget: text
